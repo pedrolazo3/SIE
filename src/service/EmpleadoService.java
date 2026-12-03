@@ -8,10 +8,10 @@ import sie.MenuConsola;
 public class EmpleadoService {
 
     EmpleadoRepository empleadosRepo = new EmpleadoRepository();
-    String[][] datosEmpleado = empleadosRepo.cargarEmpleados();
+    //String[][] datosEmpleado = empleadosRepo.cargarEmpleados();
 
     public void mostrarEmpleados() {
-
+        String[][] datosEmpleado = empleadosRepo.cargarEmpleados(); 
         System.out.printf("%s %17s %17s %25s %12s\n",
                 "Codigo", "Nombre", "Apellido", "Horario", "Estado");
         for (String[] fila : datosEmpleado) {
@@ -24,7 +24,7 @@ public class EmpleadoService {
     }
 
     public void mostrarEmpleadosActivos() {
-
+        String[][] datosEmpleado = empleadosRepo.cargarEmpleados(); 
         System.out.printf("%s %17s %17s %25s %12s\n",
                 "Codigo", "Nombre", "Apellido", "Horario", "Estado");
         for (String[] fila : datosEmpleado) {
@@ -49,6 +49,7 @@ public class EmpleadoService {
     }
 
     public String generarCodigoEmpleado(String nombre, String apellido) {
+        String[][] datosEmpleado = empleadosRepo.cargarEmpleados(); 
         String prefijo = obtenerPrefijo(nombre, apellido);   // "JUME"
         int correlativo = obtenerSiguienteCorrelativo(datosEmpleado, prefijo);
         return prefijo + String.format("%02d", correlativo);  // "JUME03"
@@ -99,6 +100,7 @@ public class EmpleadoService {
     }
 
     public int obtenerSiguienteIdEmpleado() {
+        String[][] datosEmpleado = empleadosRepo.cargarEmpleados(); 
         int mayorIdEmpleado = Integer.parseInt(datosEmpleado[0][0]);
         for (String[] fila : datosEmpleado) {
             if (mayorIdEmpleado < Integer.parseInt(fila[0].toString())) {
@@ -109,23 +111,12 @@ public class EmpleadoService {
     }
 
     public void registrarEmpleado(Empleado empleado) {
-        String[][] nuevaMatriz = new String[datosEmpleado.length + 1][5];
-        for (int i = 0; i < datosEmpleado.length; i++) {
-            nuevaMatriz[i] = datosEmpleado[i];
-        }
-        nuevaMatriz[nuevaMatriz.length - 1] = new String[]{
-            String.valueOf(empleado.getIdEmpleado()),
-            empleado.getCodigo(),
-            empleado.getNombre(),
-            empleado.getApellido(),
-            String.valueOf(empleado.getIdHorario()),
-            empleado.getIdEstado()};
-
-        datosEmpleado = nuevaMatriz;
+        empleadosRepo.insertarEmpleado(empleado);
     }
 
     public boolean editarEmpleadoPorCodigo(String codigo,
-            String nuevoNombre, String nuevoApellido) {
+        String nuevoNombre, String nuevoApellido) {
+        String[][] datosEmpleado = empleadosRepo.cargarEmpleados(); 
         for (int i = 0; i < datosEmpleado.length; i++) {
             if (datosEmpleado[i][1] != null && datosEmpleado[i][1].equals(codigo)) {
                 // Columna 2 = nombre -> solo se edita si no viene vacío
@@ -143,6 +134,7 @@ public class EmpleadoService {
     }
 
     public boolean existeCodigo(String codigo) {
+        String[][] datosEmpleado = empleadosRepo.cargarEmpleados(); 
         for (int i = 0; i < datosEmpleado.length; i++) {
             if (datosEmpleado[i][1] != null && datosEmpleado[i][1].equals(codigo)) {
                 return true;
