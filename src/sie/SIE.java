@@ -32,26 +32,20 @@ public class SIE {
             switch (opcion) {
                 case 1 -> {
                     MenuConsola.info("Menu empleados...");
-                    menuEmpleado();
-                    // TODO: lógica de registro
-                    //MenuConsola.exito("Empleado registrado.");
+                    menuEmpleado();                    
                 }
                 case 2 -> {
                     MenuConsola.info("Menu horarios...");
                     menuHorario();
-                    // TODO: lógica de ingreso
                 }
                 case 3 -> {
                     MenuConsola.info("Registrando ingreso...");
-                    // TODO: lógica de ingreso
                 }
                 case 4 -> {
                     MenuConsola.info("Registrando salida...");
-                    // TODO: lógica de salida
                 }
                 case 5 -> {
                     MenuConsola.info("Mostrando reporte por empleado...");
-                    // TODO: lógica de reporte
                 }
                 case 0 ->
                     MenuConsola.info("Saliendo del sistema...");
@@ -122,19 +116,6 @@ public class SIE {
                     MenuConsola.info("Mostrando reporte de horario...");
                     horarioService.mostrarHorarioService();                    
                 }
-//                case 2 -> {
-//                    MenuConsola.info("Editando horario...");                                        
-//                }
-//                case 3 -> {
-//                    MenuConsola.info("Eliminando horario...");
-//                    // TODO: lógica de salida
-//                    MenuConsola.exito("horario eliminado.");
-//                }
-//                case 4 -> {
-//                    MenuConsola.info("Mostrando reporte de horario...");
-//                    horarioService.mostrarHorarioService();
-//                    // TODO: lógica de reporte
-//                }
                 case 0 -> {
                     MenuConsola.info("Regresando al menu principal...");
                     menuPrincipal();
