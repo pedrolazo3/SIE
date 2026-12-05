@@ -82,13 +82,12 @@ public class SIE {
                 case 2 -> {
                     MenuConsola.info("Editando empleado...");
                     // TODO: lógica de ingreso
-                    editarEmpleado();
-                    MenuConsola.exito("Empleado editado.");
+                    editarEmpleado();                    
                 }
                 case 3 -> {
                     MenuConsola.info("Eliminando empleado...");
                     // TODO: lógica de salida
-                    MenuConsola.exito("Empleado eliminado.");
+                    eliminarEmpleado();                    
                 }
                 case 4 -> {
                     MenuConsola.info("Mostrando reporte de empleados...");
@@ -120,25 +119,22 @@ public class SIE {
 
             switch (opcion) {
                 case 1 -> {
-                    MenuConsola.info("Registrando horario...");
-                    // TODO: lógica de registro
-                    MenuConsola.exito("horario registrado.");
-                }
-                case 2 -> {
-                    MenuConsola.info("Editando horario...");
-                    // TODO: lógica de ingreso
-                    MenuConsola.exito("horario editado.");
-                }
-                case 3 -> {
-                    MenuConsola.info("Eliminando horario...");
-                    // TODO: lógica de salida
-                    MenuConsola.exito("horario eliminado.");
-                }
-                case 4 -> {
                     MenuConsola.info("Mostrando reporte de horario...");
-                    horarioService.mostrarHorarioService();
-                    // TODO: lógica de reporte
+                    horarioService.mostrarHorarioService();                    
                 }
+//                case 2 -> {
+//                    MenuConsola.info("Editando horario...");                                        
+//                }
+//                case 3 -> {
+//                    MenuConsola.info("Eliminando horario...");
+//                    // TODO: lógica de salida
+//                    MenuConsola.exito("horario eliminado.");
+//                }
+//                case 4 -> {
+//                    MenuConsola.info("Mostrando reporte de horario...");
+//                    horarioService.mostrarHorarioService();
+//                    // TODO: lógica de reporte
+//                }
                 case 0 -> {
                     MenuConsola.info("Regresando al menu principal...");
                     menuPrincipal();
@@ -159,7 +155,9 @@ public class SIE {
         System.out.println("Ingrese apellido : ");
         String apellido = sc.nextLine();
         int idHorario = mostrarHorarios();
-        if(idHorario==0)return;
+        if (idHorario == 0) {
+            return;
+        }
 
         String codigo = empleadoService.generarCodigoEmpleado(nombre, apellido);
         //System.out.println("Codigo autogenerado: " + codigo);
@@ -177,6 +175,32 @@ public class SIE {
         empleadoService.mostrarEmpleados();
     }
 
+    public static void eliminarEmpleado() {
+
+        empleadoService.mostrarEmpleados();
+        System.out.println("Para eliminar ingrese codigo : ");
+        String codigo = sc.nextLine().trim();
+
+        if (codigo.isEmpty()) {
+            MenuConsola.error("El código no puede estar vacío.");
+            return;
+        }
+        int indiceAEliminar = empleadoService.existeCodigo(codigo);
+        if (indiceAEliminar == -1) {
+            MenuConsola.error("No existe un empleado con ese código.");
+            return;
+        }
+
+        boolean eliminado = empleadoService.eliminarEmpleadoPorCodigo(indiceAEliminar);
+
+        if (eliminado) {
+            MenuConsola.exito("Empleado eliminado.");
+            empleadoService.mostrarEmpleados();
+        } else {
+            MenuConsola.error("No se encontró un empleado con ese código.");
+        }
+    }
+
     public static void editarEmpleado() {
 
         empleadoService.mostrarEmpleados();
@@ -189,12 +213,12 @@ public class SIE {
             return;
         }
 
-        if (!empleadoService.existeCodigo(codigo)) {
+        int indiceAEditar = empleadoService.existeCodigo(codigo);
+        if (indiceAEditar == -1) {
             MenuConsola.error("No existe un empleado con ese código.");
-            //editarEmpleado();
             return;
         }
- 
+
         System.out.println("Ingrese nombre (puede dejarlo vacío si edita el apellido) : ");
         String nombre = sc.nextLine().trim();
 
@@ -220,22 +244,22 @@ public class SIE {
     public static int mostrarHorarios() {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         Scanner sc = new Scanner(System.in);
-        int idHorario=0;
+        int idHorario = 0;
         MenuConsola.info("Mostrando horarios disponibles...");
         horarioService.mostrarHorarioService();
-        
+
         System.out.println("Ingrese Codigo de horario : ");
         String codigo = sc.nextLine().trim();
 
         if (codigo.isEmpty()) {
-            MenuConsola.error("El idHorario no puede estar vacío.");            
+            MenuConsola.error("El idHorario no puede estar vacío.");
             return 0;
         }
 
         if (!horarioService.existeIdHorario(codigo)) {
             MenuConsola.error("No existe un horario con este código.");
             return 0;
-        }         
+        }
         idHorario = Integer.parseInt(codigo);
         return idHorario;
     }

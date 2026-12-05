@@ -1,4 +1,5 @@
 package repository;
+
 import model.Empleado;
 
 public class EmpleadoRepository {
@@ -14,11 +15,11 @@ public class EmpleadoRepository {
         return this.datosEmpleado;
     }
 
-    public void insertarEmpleado(Empleado  empleado) {
+    public void insertarEmpleado(Empleado empleado) {
         if (empleado == null) {
             System.out.println("Error: el empleado no puede ser nulo");
             return;
-        }        
+        }
         String[][] nuevaMatriz = new String[this.datosEmpleado.length + 1][6];
 
         // Copiar los datos existentes
@@ -35,8 +36,16 @@ public class EmpleadoRepository {
             String.valueOf(empleado.getIdHorario()),
             "1"
         };
-        
+
         this.datosEmpleado = nuevaMatriz;
+    }
+
+    public void guardarEmpleados(String[][] datos) {
+        if (datos == null) {
+            System.out.println("Error: los datos no pueden ser nulos");
+            return;
+        }
+        this.datosEmpleado = datos;
     }
 
 }

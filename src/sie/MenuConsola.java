@@ -138,10 +138,7 @@ public class MenuConsola {
         System.out.println(lineaArriba);
         System.out.println(BOLD + CYAN + "║" + centrar("SISTEMA DE CONTROL DE EMPLEADOS - Menu horarios", ancho-9) + "║" + RESET);
         System.out.println(separador);
-        System.out.println(BOLD + CYAN + "║" + RESET + " " + GREEN + "[1]" + RESET + "  Registrar horario" + " ".repeat(ancho - 33) + BOLD + CYAN + "║" + RESET);
-        System.out.println(BOLD + CYAN + "║" + RESET + " " + YELLOW + "[2]" + RESET + "  Editar horario" + " ".repeat(ancho - 32) + BOLD + CYAN + "║" + RESET);
-        System.out.println(BOLD + CYAN + "║" + RESET + " " + YELLOW + "[3]" + RESET + "  Eliminar horarios" + " ".repeat(ancho - 31) + BOLD + CYAN + "║" + RESET);
-        System.out.println(BOLD + CYAN + "║" + RESET + " " + BLUE + "[4]" + RESET + "  Ver reporte de horarios" + " ".repeat(ancho - 39) + BOLD + CYAN + "║" + RESET);
+        System.out.println(BOLD + CYAN + "║" + RESET + " " + GREEN + "[1]" + RESET + "  Ver reporte de horarios" + " ".repeat(ancho - 33) + BOLD + CYAN + "║" + RESET);        
         System.out.println(separador);
         System.out.println(BOLD + CYAN + "║" + RESET + " " + RED + "[0]" + RESET + "  Menu principal" + " ".repeat(ancho - 20) + BOLD + CYAN + "║" + RESET);
         System.out.println(lineaAbajo);
