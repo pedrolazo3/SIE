@@ -136,8 +136,6 @@ public class EmpleadoService {
     public boolean eliminarEmpleadoPorCodigo(int indiceAEliminar) {
         String[][] datosEmpleado = empleadosRepo.cargarEmpleados();
 
-      
-
         // Creamos un nuevo arreglo con una fila menos
         String[][] nuevosDatos = new String[datosEmpleado.length - 1][];
         int j = 0;
